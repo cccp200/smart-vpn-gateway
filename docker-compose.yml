@@ -12,3 +12,8 @@ services:
     volumes:
       - ./config.json:/etc/sing-box/config.json
     command: run -c /etc/sing-box/config.json
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

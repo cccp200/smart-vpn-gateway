@@ -48,12 +48,38 @@ def get_server_info(country_id):
         }
 
 def write_smart_gateway_config(private_key, servers):
+    youtube_domains = [
+        "youtube.com", "googlevideo.com", "youtu.be",
+        "ytimg.com", "youtube-nocookie.com",
+        "youtubei.googleapis.com", "yt3.ggpht.com",
+        "yt3.googleusercontent.com", "googleads.g.doubleclick.net"
+    ]
+    svt_domains = ["svt.se", "svtplay.se", "svtstatic.se", "svtid.se"]
+    svt_keywords = ["svt-live", "svt-vod"]
+    dk_domains = [
+        "dr.dk", "dr-massive.com", "tv2.dk", "tv2api.dk",
+        "tv2a.dk", "tv2i.dk", "tv2s.dk"
+    ]
+    dk_keywords = ["drlive", "drod", "dr1syn", "dr2syn"]
+
     cfg = {
         "log": {"level": "info", "timestamp": True},
         "dns": {
             "servers": [
-                {"tag": "dns-remote", "type": "udp", "server": "1.1.1.1", "server_port": 53}
-            ]
+                {"tag": "dns-direct", "type": "udp", "server": "1.1.1.1", "server_port": 53},
+                {"tag": "dns-albanien", "type": "udp", "server": "103.86.96.100", "server_port": 53, "detour": "albanien"},
+                {"tag": "dns-danmark", "type": "udp", "server": "103.86.96.100", "server_port": 53, "detour": "danmark"},
+                {"tag": "dns-sverige", "type": "udp", "server": "103.86.96.100", "server_port": 53, "detour": "sverige"}
+            ],
+            "rules": [
+                {"domain_suffix": youtube_domains, "server": "dns-albanien"},
+                {"domain_suffix": svt_domains, "server": "dns-sverige"},
+                {"domain_keyword": svt_keywords, "server": "dns-sverige"},
+                {"domain_suffix": dk_domains, "server": "dns-danmark"},
+                {"domain_keyword": dk_keywords, "server": "dns-danmark"}
+            ],
+            "final": "dns-direct",
+            "strategy": "ipv4_only"
         },
         "inbounds": [
             {
@@ -64,6 +90,7 @@ def write_smart_gateway_config(private_key, servers):
                 "auto_route": True,
                 "auto_redirect": True,
                 "strict_route": False,
+                "route_exclude_address": ["100.64.0.0/10"],
                 "stack": "mixed"
             }
         ],
@@ -108,29 +135,17 @@ def write_smart_gateway_config(private_key, servers):
         "outbounds": [{"type": "direct", "tag": "direct"}],
         "route": {
             "auto_detect_interface": True,
+            "default_domain_resolver": "dns-direct",
             "rules": [
                 {"action": "sniff"},
                 {"protocol": "dns", "action": "hijack-dns"},
                 {"ip_is_private": True, "outbound": "direct"},
-                {
-                    "domain_suffix": [
-                        "youtube.com", "googlevideo.com", "youtu.be",
-                        "ytimg.com", "youtube-nocookie.com",
-                        "youtubei.googleapis.com", "yt3.ggpht.com"
-                    ],
-                    "outbound": "albanien"
-                },
-                {
-                    "domain_suffix": ["svt.se", "svtplay.se", "svtstatic.se", "svtid.se"],
-                    "outbound": "sverige"
-                },
-                {
-                    "domain_suffix": [
-                        "dr.dk", "tv2.dk", "tv2api.dk",
-                        "tv2a.dk", "tv2i.dk", "tv2s.dk"
-                    ],
-                    "outbound": "danmark"
-                }
+                {"network": "udp", "port": 443, "action": "reject"},
+                {"domain_suffix": youtube_domains, "outbound": "albanien"},
+                {"domain_suffix": svt_domains, "outbound": "sverige"},
+                {"domain_keyword": svt_keywords, "outbound": "sverige"},
+                {"domain_suffix": dk_domains, "outbound": "danmark"},
+                {"domain_keyword": dk_keywords, "outbound": "danmark"}
             ],
             "final": "direct"
         }
