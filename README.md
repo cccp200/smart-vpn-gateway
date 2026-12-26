@@ -110,3 +110,23 @@ docker compose down
 1. Rediger `config.json`.
 2. Tilføj domænet under `domain_suffix` for det ønskede land under `rules`.
 3. Genstart containeren: `docker compose restart`.
+
+---
+
+## 7. Automatisk failover og daglig opdatering af VPN-servere
+
+Alle tre VPN-forbindelser (`albanien`, `danmark` og `sverige`) kører med **3 forskellige WireGuard-servere pr. land** (helst fra forskellige `/24`-subnæt) bag en `sing-box` `urltest`-outbound. Hvis en server bliver langsom eller falder ud, skifter `sing-box` automatisk til den næste (tjekkes hvert 3. minut).
+
+Derudover kører der en daglig `systemd --user` timer (`smart-vpn-refresh.timer`, kl. `04:00` + op til 15 min. tilfældig forsinkelse), som automatisk tjekker alle konfigurerede servere mod NordVPN's API, udskifter døde servere, validerer konfigurationen med `sing-box check`, og kun genstarter `smart-gateway`, hvis der faktisk er ændringer.
+
+### Nyttige kommandoer til timeren og manuel opdatering:
+```bash
+# Se hvornår timeren kører næste gang
+systemctl --user list-timers smart-vpn-refresh.timer
+
+# Se logs fra seneste kørsel
+journalctl --user -u smart-vpn-refresh.service -n 30
+
+# Kør et manuelt tjek/opdatering (genstarter kun hvis noget ændres)
+python3 generate-nordvpn-configs.py --refresh --restart
+```

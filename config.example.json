@@ -109,14 +109,14 @@
   "endpoints": [
     {
       "type": "wireguard",
-      "tag": "albanien",
+      "tag": "albanien-1",
       "address": [
         "10.5.0.2/32"
       ],
       "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
       "peers": [
         {
-          "address": "ALBANIA_SERVER_IP",
+          "address": "ALBANIA_SERVER_1_IP",
           "port": 51820,
           "public_key": "SERVER_PUBLIC_KEY_HERE=",
           "allowed_ips": [
@@ -128,14 +128,14 @@
     },
     {
       "type": "wireguard",
-      "tag": "danmark",
+      "tag": "albanien-2",
       "address": [
         "10.5.0.2/32"
       ],
       "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
       "peers": [
         {
-          "address": "DENMARK_SERVER_IP",
+          "address": "ALBANIA_SERVER_2_IP",
           "port": 51820,
           "public_key": "SERVER_PUBLIC_KEY_HERE=",
           "allowed_ips": [
@@ -147,14 +147,128 @@
     },
     {
       "type": "wireguard",
-      "tag": "sverige",
+      "tag": "albanien-3",
       "address": [
         "10.5.0.2/32"
       ],
       "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
       "peers": [
         {
-          "address": "SWEDEN_SERVER_IP",
+          "address": "ALBANIA_SERVER_3_IP",
+          "port": 51820,
+          "public_key": "SERVER_PUBLIC_KEY_HERE=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "wireguard",
+      "tag": "danmark-1",
+      "address": [
+        "10.5.0.2/32"
+      ],
+      "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
+      "peers": [
+        {
+          "address": "DENMARK_SERVER_1_IP",
+          "port": 51820,
+          "public_key": "SERVER_PUBLIC_KEY_HERE=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "wireguard",
+      "tag": "danmark-2",
+      "address": [
+        "10.5.0.2/32"
+      ],
+      "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
+      "peers": [
+        {
+          "address": "DENMARK_SERVER_2_IP",
+          "port": 51820,
+          "public_key": "SERVER_PUBLIC_KEY_HERE=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "wireguard",
+      "tag": "danmark-3",
+      "address": [
+        "10.5.0.2/32"
+      ],
+      "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
+      "peers": [
+        {
+          "address": "DENMARK_SERVER_3_IP",
+          "port": 51820,
+          "public_key": "SERVER_PUBLIC_KEY_HERE=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "wireguard",
+      "tag": "sverige-1",
+      "address": [
+        "10.5.0.2/32"
+      ],
+      "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
+      "peers": [
+        {
+          "address": "SWEDEN_SERVER_1_IP",
+          "port": 51820,
+          "public_key": "SERVER_PUBLIC_KEY_HERE=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "wireguard",
+      "tag": "sverige-2",
+      "address": [
+        "10.5.0.2/32"
+      ],
+      "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
+      "peers": [
+        {
+          "address": "SWEDEN_SERVER_2_IP",
+          "port": 51820,
+          "public_key": "SERVER_PUBLIC_KEY_HERE=",
+          "allowed_ips": [
+            "0.0.0.0/0",
+            "::/0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "wireguard",
+      "tag": "sverige-3",
+      "address": [
+        "10.5.0.2/32"
+      ],
+      "private_key": "YOUR_NORDLYNX_PRIVATE_KEY_HERE=",
+      "peers": [
+        {
+          "address": "SWEDEN_SERVER_3_IP",
           "port": 51820,
           "public_key": "SERVER_PUBLIC_KEY_HERE=",
           "allowed_ips": [
@@ -169,6 +283,48 @@
     {
       "type": "direct",
       "tag": "direct"
+    },
+    {
+      "type": "urltest",
+      "tag": "albanien",
+      "outbounds": [
+        "albanien-1",
+        "albanien-2",
+        "albanien-3"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100,
+      "idle_timeout": "30m",
+      "interrupt_exist_connections": false
+    },
+    {
+      "type": "urltest",
+      "tag": "danmark",
+      "outbounds": [
+        "danmark-1",
+        "danmark-2",
+        "danmark-3"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100,
+      "idle_timeout": "30m",
+      "interrupt_exist_connections": false
+    },
+    {
+      "type": "urltest",
+      "tag": "sverige",
+      "outbounds": [
+        "sverige-1",
+        "sverige-2",
+        "sverige-3"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 100,
+      "idle_timeout": "30m",
+      "interrupt_exist_connections": false
     }
   ],
   "route": {
